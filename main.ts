@@ -86,7 +86,7 @@ rl.on("line", (line) => {
       const qty = p ? Number(p.qty) / 10 ** meta.get(sym).qty_scale : 0;
       const cur = qty * price.get(sym);
       const delta = target.get(sym) * equity - cur;
-      if (Math.abs(delta) < Math.max(10, 0.04 * equity)) continue;
+      if (Math.abs(delta) < Math.max(10, 0.06 * equity)) continue;
       if (delta < 0 && qty > 0) {
         const sellQty = Math.min(qty, -delta / price.get(sym));
         const raw = Math.floor(sellQty * 10 ** meta.get(sym).qty_scale);
