@@ -59,14 +59,14 @@ rl.on("line", (line) => {
     const ranked = [...info.keys()].sort((a, b) => info.get(b).score - info.get(a).score);
     const scores = ranked.map((s) => info.get(s).score).sort((a, b) => a - b);
     const median = scores[Math.floor(scores.length / 2)] || 0;
-    const rebalance = (seq - warmup) % 6 === 0;
+    const rebalance = (seq - warmup) % 12 === 0;
     const target = new Map();
     if (rebalance) {
-      const sel = ranked.slice(0, 4).filter((s) => info.get(s).score > 0.15);
+      const sel = ranked.slice(0, 7).filter((s) => info.get(s).score > 0);
       peakEquity = Math.max(peakEquity, equity);
       const dd = peakEquity > 0 ? 1 - equity / peakEquity : 0;
       const brake = dd > 0.12 ? 0.4 : dd > 0.07 ? 0.7 : 1;
-      const gross = sel.length ? brake * Math.min(1, Math.max(0.25, 0.35 + 0.25 * median)) : 0;
+      const gross = sel.length ? brake * Math.min(1, Math.max(0.35, 0.5 + 0.3 * median)) : 0;
       let tot = 0;
       for (const s of sel) tot += 1 / info.get(s).vol;
       for (const sym of ranked) {
