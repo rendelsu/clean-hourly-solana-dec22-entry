@@ -66,7 +66,7 @@ rl.on("line", (line) => {
       peakEquity = Math.max(peakEquity, equity);
       const dd = peakEquity > 0 ? 1 - equity / peakEquity : 0;
       const brake = dd > 0.12 ? 0.4 : dd > 0.07 ? 0.7 : 1;
-      const gross = sel.length ? brake * Math.min(1, Math.max(0.35, 0.5 + 0.3 * median)) : 0;
+      const gross = sel.length ? brake * Math.min(1, Math.max(0.3, 0.4 + 0.35 * median)) : 0;
       let tot = 0;
       for (const s of sel) tot += 1 / info.get(s).vol;
       for (const sym of ranked) {
